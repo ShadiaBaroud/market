@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Shadia Baroud - AI, Data Science & IEEE Senior Member</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Modern Design Variables */
+        :root {
+            --primary-dark: #2c3e50; /* Softer, Professional Teal/Blue */
+            --secondary-accent: #e67e22; /* High-Contrast Orange/Copper */
+            --text-main: #333;
+            --background-light: #f4f7f9; /* Soft, readable background */
+            --module-background: #ffffff;
+            --light-gray-border: #e0e0e0;
+            --shadow-subtle: 0 4px 15px rgba(0, 0, 0, 0.08);
+            --shadow-medium: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Base & Typography */
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-light);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+        h2 {
+            font-size: 2.2em; /* Slightly larger heading */
+            color: var(--primary-dark);
+            margin-bottom: 40px; /* Increased spacing */
+            text-align: center;
+            font-weight: 700;
+        }
+        h3 {
+            color: var(--primary-dark);
+            /* Softened the border for H3 titles */
+            border-left: 5px solid var(--secondary-accent); 
+            padding-left: 15px;
+            margin-bottom: 25px;
+            font-size: 1.4em;
+        }
+        
+        /* Header and Navigation */
+        header {
+            background-color: var(--primary-dark);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            padding: 10px 0;
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 15px;
+            font-size: 0.9em;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: var(--secondary-accent);
+        }
+
+        /* Main Container & Sections */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        section {
+            padding: 70px 0; /* More padding for better flow */
+        }
+        
+        /* Card-Based Modular Content */
+        .card {
+            background-color: var(--module-background);
+            padding: 30px;
+            border-radius: 12px; /* Slightly rounder edges */
+            box-shadow: var(--shadow-subtle);
+            margin-bottom: 30px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        /* Special Styling for Consultation Card */
+        #consultations .card {
+            border: 3px solid var(--secondary-accent);
+            background-color: #fff8f2; /* Light accent background */
+        }
+
+        /* Home Section: Header/Photo */
+        #home {
+            text-align: center;
+            padding: 100px 0 120px 0; /* Increased vertical padding */
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #46688c 100%);
+            color: white;
+            margin-bottom: 40px;
+            clip-path: polygon(0 0, 100% 0, 100% 95%, 0 100%); 
+        }
+        .home-profile img {
+            width: 170px; /* Slightly larger photo */
+            height: 170px;
+            border-radius: 50%;
+            border: 6px solid var(--secondary-accent); /* Bolder border */
+            object-fit: cover;
+            margin-bottom: 20px;
+        }
+        .home-profile h1 {
+            font-size: 3em;
+            margin: 0;
+            color: white;
+        }
+        .home-profile p {
+            font-size: 1.3em;
+            font-weight: 300;
+            margin: 5px 0 25px 0;
+            color: #ccc;
+        }
+        .cta-button {
+            display: inline-block;
+            background-color: var(--secondary-accent);
+            color: white; /* Changed text color for better contrast */
+            padding: 14px 35px;
+            border-radius: 50px; /* Pill shape button */
+            text-decoration: none;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        .cta-button:hover {
+            background-color: #d66810;
+            transform: scale(1.03);
+        }
+
+        /* Two-Column Grid for Details */
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px; /* Increased gap */
+            margin-top: 20px;
+        }
+        
+        /* Skills Progress Bar */
+        .skill-bar {
+            margin-bottom: 20px;
+        }
+        .skill-bar p {
+            margin: 0 0 5px 0;
+            font-weight: bold;
+            font-size: 1em;
+            color: var(--primary-dark);
+            display: flex;
+            justify-content: space-between;
+        }
+        .progress-container {
+            background-color: var(--light-gray-border);
+            border-radius: 5px;
+            overflow: hidden;
+            height: 10px;
+        }
+        .progress-bar {
+            background-color: var(--secondary-accent);
+            height: 100%;
+            transition: width 0.8s ease-in-out;
+        }
+
+        /* Gallery Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+        }
+        .gallery-figure img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Experience/Projects List Styling - Enhanced Flow */
+        .list-item {
+            position: relative; 
+            padding-left: 30px; 
+            margin-bottom: 30px; 
+            border-left: 3px solid var(--secondary-accent); /* Accent-colored vertical line */
+        }
+        .list-item:last-child {
+            margin-bottom: 0;
+        }
+        /* Dot for Timeline Effect */
+        .list-item::before {
+            content: '';
+            position: absolute;
+            left: -8px; /* Position the dot on the line */
+            top: 5px; 
+            width: 16px;
+            height: 16px;
+            background-color: var(--secondary-accent);
+            border: 3px solid var(--module-background); 
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .item-title {
+            font-size: 1.2em;
+            color: var(--primary-dark); /* Darkened title color */
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+        .item-details {
+            font-style: italic;
+            color: #666;
+            font-size: 0.95em;
+            margin-bottom: 10px;
+        }
+        .item-description {
+            margin-top: 10px;
+            padding-left: 15px;
+        }
+        .item-description li {
+            margin-bottom: 5px;
+        }
+        
+        /* Responsive Adaptations */
+        @media (max-width: 768px) {
+            .detail-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .home-profile h1 {
+                font-size: 2.2em;
+            }
+            .home-profile p {
+                font-size: 1.1em;
+            }
+            nav {
+                justify-content: center;
+                padding: 5px 0;
+            }
+            nav a {
+                padding: 8px 10px;
+                font-size: 0.75em;
+            }
+            h2 {
+                font-size: 1.8em;
+            }
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            background-color: var(--primary-dark);
+            color: var(--light-gray-border);
+            font-size: 0.9em;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="#about">ABOUT</a>
+            <a href="#experience">EXPERIENCE</a>
+            <a href="#skills">SKILLS</a>
+            <a href="#research">RESEARCH</a>
+            <a href="#projects">PROJECTS</a>
+            <a href="#consultations">CONSULTING</a>
+            <a href="#contact">CONTACT</a>
+            <a href="https://drive.google.com/file/d/1TXt9X_6YhZqusI4K0z8BAk_3EDfrs9EU/view?usp=drive_link" target="_blank" style="color: var(--secondary-accent);">DOWNLOAD CV <i class="fas fa-download"></i></a>
+        </nav>
+    </header>
+    
+    <section id="home">
+        <div class="container">
+            <div class="home-profile">
+                <img src="https://drive.google.com/thumbnail?id=1G65hm14bdBMFkIs-ueeEOJSQNy0C0-qv" alt="Dr. Shadia Baroud Professional Headshot"> 
+                
+                <h1>Dr. Shadia Baroud</h1>
+                <p>IEEE Senior Member | Research Fellow & Data Scientist | ML, MAS, & AI Specialist</p>
+                
+                <a href="#consultations" class="cta-button">Hire for Consulting</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+
+        <section id="about">
+            <h2>Professional Profile</h2>
+            <div class="card">
+                <p>
+                    A technically proficient **Research Fellow and Data Scientist** with over **15 years of experience** in AI, machine learning, system analysis, and software engineering. Extensively published in theoretical and experimental work, with a proven ability to develop and implement advanced algorithms across multiple domains, including **Computer Vision (YOLO), NLP, and Cybersecurity**. Currently seeking a supervisory or leadership role where I can contribute to cutting-edge research and technological advancements.
+                </p>
+                
+                <h3 style="margin-top: 30px;"><i class="fas fa-chart-line"></i> Key Research Pillars</h3>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 10px; font-size: 1.05em;"><i class="fas fa-brain" style="color: var(--secondary-accent); margin-right: 10px;"></i> **Ph.D. Thesis:** *A Multi-Agent-Based Framework for Scalable Machine Learning Integration and Adaptive Decision Support in Smart Applications.*</li>
+                    <li style="margin-bottom: 10px; font-size: 1.05em;"><i class="fas fa-globe" style="color: var(--secondary-accent); margin-right: 10px;"></i> **Global Recognition:** Scholar & Speaker at **ITU AI for Good Summit** and **WAIC conference**.</li>
+                    <li style="margin-bottom: 10px; font-size: 1.05em;"><i class="fas fa-medal" style="color: var(--secondary-accent); margin-right: 10px;"></i> **Top Credentials:** **IEEE Senior Member, Reviewer, and Editor** with **Q1 Journal** publications.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="experience">
+            <h2>Experience & Leadership</h2>
+            <div class="card">
+                <div class="list-item">
+                    <div class="item-title">Data Scientist & Machine Learning Developer (Freelancer Online)</div>
+                    <div class="item-details">Global Clients | 10/2019 – Present</div>
+                    <ul class="item-description">
+                        <li>Led development and implementation of advanced models in **Computer Vision (YOLO), NLP, and Cybersecurity**.</li>
+                        <li>Provided expert research guidance, serving as a peer reviewer for high-level technical journals and conferences.</li>
+                    </ul>
+                </div>
+                <div class="list-item">
+                    <div class="item-title">Assistant Professor</div>
+                    <div class="item-details">Al-Aqsa University | 01/2025 – Ongoing</div>
+                    <ul class="item-description">
+                        <li>Delivered undergraduate courses in **AI, machine learning, and software engineering**, emphasizing practical applications.</li>
+                        <li>Supervised and mentored final-year project students (FYP 1&2).</li>
+                    </ul>
+                </div>
+                <div class="list-item">
+                    <div class="item-title">System Analyst</div>
+                    <div class="item-details">Diwan, Gaza, Palestine | 12/2019 – 05/2021</div>
+                    <ul class="item-description">
+                        <li>Responsible for planning new PC frameworks, investigating issues, and executing **hazard mitigation planning**.</li>
+                        <li>Created system rules and manuals for technical teams.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2>Technical Proficiencies</h2>
+            <div class="card">
+                <div class="detail-grid">
+                    <div class="skill-bar">
+                        <p><span>Python & ML Frameworks (TensorFlow, YOLO)</span> <span style="color: var(--secondary-accent);">Expert</span></p>
+                        <div class="progress-container"><div class="progress-bar" style="width: 95%;"></div></div>
+                    </div>
+                    <div class="skill-bar">
+                        <p><span>Multi-Agent Systems (MAS) & System Analysis</span> <span style="color: var(--secondary-accent);">Advanced</span></p>
+                        <div class="progress-container"><div class="progress-bar" style="width: 90%;"></div></div>
+                    </div>
+                    <div class="skill-bar">
+                        <p><span>Computer Vision (CV) & NLP</span> <span style="color: var(--secondary-accent);">Advanced</span></p>
+                        <div class="progress-container"><div class="progress-bar" style="width: 85%;"></div></div>
+                    </div>
+                    <div class="skill-bar">
+                        <p><span>Cybersecurity & Hazard Mitigation</span> <span style="color: var(--secondary-accent);">Proficient</span></p>
+                        <div class="progress-container"><div class="progress-bar" style="width: 80%;"></div></div>
+                    </div>
+                    <div class="skill-bar">
+                        <p><span>Data Management (SQL, Data Mining)</span> <span style="color: var(--secondary-accent);">Proficient</span></p>
+                        <div class="progress-container"><div class="progress-bar" style="width: 80%;"></div></div>
+                    </div>
+                    <div class="skill-bar">
+                        <p><span>Networking & OS (CCNA, Linux)</span> <span style="color: var(--secondary-accent);">Experienced</span></p>
+                        <div class="progress-container"><div class="progress-bar" style="width: 75%;"></div></div>
+                    </div>
+                </div>
+                <p style="text-align: center; margin-top: 30px; font-size: 0.9em; color: #666;">*Proficiency is based on 15+ years of experience and project application across domains.*</p>
+            </div>
+        </section>
+
+
+        <section id="projects">
+            <h2>Ongoing Projects (R&D & Innovation)</h2>
+            <div class="card">
+                <div class="list-item">
+                    <div class="item-title">EcoTransTwin: Federated Digital Twins and AI-Driven Sustainability in Transport Systems</div>
+                    <div class="item-details">**Focus:** Federated Learning (FL), Digital Twins, Smart Cities.</div>
+                </div>
+                <div class="list-item">
+                    <div class="item-title">MASHA: A Multi-Agent System for Healthcare Sentiment Analysis Using AI for Migraine Detection</div>
+                    <div class="item-details">**Focus:** Multi-Agent Systems (MAS), NLP in Healthcare. Leverages MASHA for real-time detection of migraine attacks.</div>
+                </div>
+                <div class="list-item">
+                    <div class="item-title">AI-Driven Asynchronous Learning in Resource-Limited Environments</div>
+                    <div class="item-details">**Focus:** AI for Social Impact, Education, Resilience. Developing models to provide high-quality AI education in crisis situations.</div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="research">
+            <h2>Research & Collaborations</h2>
+            <div class="detail-grid">
+                <div class="card">
+                    <h3><i class="fas fa-file-alt"></i> Publications & Impact</h3>
+                    <div class="list-item">
+                        <div class="item-title">ML2MAS Framework for Smart Manufacturing</div>
+                        <div class="item-details">Published in *Sustainable Operations & Computers* journal, **Q1**.</div>
+                    </div>
+                    <div class="list-item">
+                        <div class="item-title">MASHA: Healthcare Sentiment Analysis</div>
+                        <div class="item-details">Accepted with revision to *Computers in Biology and Medicine* journal, **Q1**.</div>
+                    </div>
+                    <div class="list-item" style="border-left-color: var(--light-gray-border);">
+                        <div class="item-title" style="margin-top: 20px;">Awards & Recognition</div>
+                        <div class="item-details">Best Presenter Award (Gold Medal) at Innoverse Showcase 2025.</div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-handshake"></i> Partnerships & Roles</h3>
+                    <div class="list-item">
+                        <div class="item-title">IEEE Senior Member, Editor, and Reviewer</div>
+                        <div class="item-details">Active in editing and reviewing submissions for major IEEE publications.</div>
+                    </div>
+                    <div class="list-item">
+                        <div class="item-title">Global Scholar & Speaker</div>
+                        <div class="item-details">Featured status at the **ITU AI for Good Summit (Geneva)** and **WAIC conference (Shanghai)**.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="consultations">
+            <h2>Consultation Services</h2>
+            <div class="card" style="border: 3px solid var(--secondary-accent);">
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 20px; font-size: 1.1em; font-weight: 500;"><i class="fas fa-check-square" style="color: var(--primary-dark); margin-right: 10px;"></i> **Applied AI & ML Development:** Designing and deploying models in **Computer Vision (YOLO)** and **NLP**.</li>
+                    <li style="margin-bottom: 20px; font-size: 1.1em; font-weight: 500;"><i class="fas fa-check-square" style="color: var(--primary-dark); margin-right: 10px;"></i> **Cybersecurity & System Analysis:** Guidance on system architecture, **hazard mitigation**, and security solutions using machine learning.</li>
+                    <li style="margin-bottom: 20px; font-size: 1.1em; font-weight: 500;"><i class="fas fa-check-square" style="color: var(--primary-dark); margin-right: 10px;"></i> **Academic & Research Guidance:** Expert assistance with research methodology, statistical analysis, and high-level academic writing/editing.</li>
+                </ul>
+                <a href="mailto:shadia.baroud@gmail.com" class="cta-button" style="display: block; text-align: center; margin-top: 30px; color: white;">Inquire about Consulting</a>
+            </div>
+        </section>
+
+
+        <section id="gallery">
+            <h2>Education & Professional Highlights</h2>
+            
+            <div class="detail-grid">
+                <div class="card">
+                    <h3><i class="fas fa-graduation-cap"></i> Education Timeline</h3>
+                    <div class="list-item">
+                        <div class="item-title">Ph.D.: Computing (AI)</div>
+                        <div class="item-details">UNIMY University, Malaysia | 05/2021 – 05/2025.</div>
+                    </div>
+                    <div class="list-item">
+                        <div class="item-title">M.Sc.: Information Technology</div>
+                        <div class="item-details">Islamic University, Palestine | 03/2013 – 05/2018.</div>
+                    </div>
+                    <div class="list-item" style="border-left: none;">
+                        <div class="item-title" style="color: var(--primary-dark); font-weight: 500;">Relevant Coursework</div>
+                        <div class="item-details">Data Science (R & Python), Professional Certificate in Data Science and AI, CCNA.</div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-camera"></i> Visual Gallery</h3>
+                    <p style="font-size: 0.9em; color: #666; margin-bottom: 20px;">Visual evidence of professional engagement and speaking roles.</p>
+                    <div class="gallery-grid">
+                        <figure class="gallery-figure">
+                            <img src="placeholder_itu_summit.jpg" alt="ITU AI for Good Summit">
+                            <figcaption>ITU AI for Good Summit, Geneva.</figcaption>
+                        </figure>
+                        <figure class="gallery-figure">
+                            <img src="placeholder_award.jpg" alt="Award Ceremony">
+                            <figcaption>Best Presenter Award, ICMCTC 2025.</figcaption>
+                        </figure>
+                        <figure class="gallery-figure">
+                            <img src="placeholder_waic.jpg" alt="WAIC Conference">
+                            <figcaption>WAIC conference, Shanghai.</figcaption>
+                        </figure>
+                        <figure class="gallery-figure">
+                            <img src="placeholder_ieee.jpg" alt="IEEE Event">
+                            <figcaption>IEEE Editorial/Review Panel.</figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>Contact & References</h2>
+            <div class="card">
+                <div class="detail-grid">
+                    <div>
+                        <h3><i class="fas fa-envelope"></i> Get In Touch</h3>
+                        <p>I welcome inquiries regarding collaboration and consulting.</p>
+                        <p style="font-weight: bold; margin-bottom: 10px;">📧 Email: <a href="mailto:shadia.baroud@gmail.com" style="color: var(--secondary-accent); text-decoration: none;">shadia.baroud@gmail.com</a></p>
+                        <p style="font-weight: bold; margin-bottom: 10px;">📱 Mobile (MY): +60173771952</p>
+                        <p style="font-weight: bold;">🔗 LinkedIn: <a href="https://www.linkedin.com/in/shadia-baroud/" target="_blank" style="color: var(--secondary-accent); text-decoration: none;">Dr. Shadia Baroud Profile</a></p>
+                    </div>
+
+                    <div>
+                        <h3><i class="fas fa-user-tie"></i> Professional References</h3>
+                        <p>Available upon request. Key contacts:</p>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="margin-bottom: 8px;"><i class="fas fa-user" style="color: var(--light-gray-border); margin-right: 8px;"></i> **Prof. Dr. Nor Adnan Yahaya** (PhD Supervisor, UNIMY University)</li>
+                            <li style="margin-bottom: 8px;"><i class="fas fa-user" style="color: var(--light-gray-border); margin-right: 8px;"></i> **Dr. Vishnu Ram** (Consultant at International Telecommunication Union, Geneva)</li>
+                            <li style="margin-bottom: 8px;"><i class="fas fa-user" style="color: var(--light-gray-border); margin-right: 8px;"></i> **Dr Athirah Mohd Ramly** (Lecturer at the University of East London)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        &copy; 2025 Dr. Shadia Baroud. All Rights Reserved. Designed for maximum professional impact.
+    </footer>
+
+</body>
+</html>
